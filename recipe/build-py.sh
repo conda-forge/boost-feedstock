@@ -105,6 +105,6 @@ mv $SRC_DIR/cf_cmake/boost_headers-config.cmake $PREFIX/lib/cmake/boost_headers-
 
 # remove CMake metadata from libboost-python; save it for libboost-python-dev
 # needs to be done separately per python version & implementation
-mkdir -p $SRC_DIR/cf_${PY_VER}_${python_impl}_cmake
-mv $PREFIX/lib/cmake/boost_python-$PKG_VERSION $SRC_DIR/cf_${PY_VER}_${python_impl}_cmake/
-mv $PREFIX/lib/cmake/boost_numpy-$PKG_VERSION $SRC_DIR/cf_${PY_VER}_${python_impl}_cmake/
+mkdir -p $SRC_DIR/cf_${PY_VER}_${is_freethreading}_cmake
+mv $PREFIX/lib/cmake/boost_python-$PKG_VERSION $SRC_DIR/cf_${PY_VER}_${is_freethreading}_cmake/
+mv $PREFIX/lib/cmake/boost_numpy-$PKG_VERSION $SRC_DIR/cf_${PY_VER}_${is_freethreading}_cmake/

@@ -203,6 +203,9 @@ outputs:
   - name: libboost-python
     script: build-py.sh  # [unix]
     script: build-py.bat  # [win]
+    build:
+      force_use_keys:
+        - is_freethreading
     requirements:
       build:
         - python                                 # [build_platform != target_platform]
@@ -254,6 +257,8 @@ outputs:
     script: install-py.sh  # [unix]
     script: install-py.bat  # [win]
     build:
+      force_use_keys:
+        - is_freethreading
       run_exports:
         # run-export the output without the headers
         - {{ pin_subpackage("libboost-python", max_pin="x.x") }}
