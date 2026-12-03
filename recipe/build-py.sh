@@ -3,13 +3,20 @@ set -ex
 
 # work-around for https://github.com/bfgroup/b2/issues/405
 echo "using python" > user-config.jam
-echo ": $PY_VER" >> user-config.jam
+if [[ "${is_freethreading}" == "true" ]]; then
+    echo ": ${PY_VER}t" >> user-config.jam
+else
+    echo ": ${PY_VER}" >> user-config.jam
+fi
 echo ": $PYTHON" >> user-config.jam
 echo ": $PREFIX/include/python$PY_VER" >> user-config.jam
 echo ": $PREFIX/lib" >> user-config.jam
 echo ";" >> user-config.jam
 # see https://www.boost.org/build/doc/html/bbv2/overview/configuration.html
 export BOOST_BUILD_PATH=$SRC_DIR
+
+# the above echos don't show up in the logs; show content for ease of debugging
+cat user-config.jam
 
 # Hints:
 # http://boost.2283326.n4.nabble.com/how-to-build-boost-with-bzip2-in-non-standard-location-td2661155.html
@@ -105,6 +112,6 @@ mv $SRC_DIR/cf_cmake/boost_headers-config.cmake $PREFIX/lib/cmake/boost_headers-
 
 # remove CMake metadata from libboost-python; save it for libboost-python-dev
 # needs to be done separately per python version & implementation
-mkdir -p $SRC_DIR/cf_${PY_VER}_${python_impl}_cmake
-mv $PREFIX/lib/cmake/boost_python-$PKG_VERSION $SRC_DIR/cf_${PY_VER}_${python_impl}_cmake/
-mv $PREFIX/lib/cmake/boost_numpy-$PKG_VERSION $SRC_DIR/cf_${PY_VER}_${python_impl}_cmake/
+mkdir -p $SRC_DIR/cf_${PY_VER}_${is_freethreading}_cmake
+mv $PREFIX/lib/cmake/boost_python-$PKG_VERSION $SRC_DIR/cf_${PY_VER}_${is_freethreading}_cmake/
+mv $PREFIX/lib/cmake/boost_numpy-$PKG_VERSION $SRC_DIR/cf_${PY_VER}_${is_freethreading}_cmake/
