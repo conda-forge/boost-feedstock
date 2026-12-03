@@ -30,6 +30,10 @@ CXXFLAGS="${CXXFLAGS} -fPIC"
 # Ensure we always find the correct Python headers (needed for PyPy builds)
 CXXFLAGS="${CXXFLAGS} -isystem $(python -c 'import sysconfig; print(sysconfig.get_config_var("INCLUDEPY"))')"
 
+if [[ "${is_freethreading}" == "true" ]]; then
+    CXXFLAGS="${CXXFLAGS} -DPy_GIL_DISABLED"
+fi
+
 if [[ "${target_platform}" == osx* ]]; then
     TOOLSET=clang
 elif [[ "${target_platform}" == linux* ]]; then

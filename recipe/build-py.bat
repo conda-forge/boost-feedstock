@@ -19,6 +19,10 @@ xcopy /Y user-config.jam %USERPROFILE%
 :: the above echos don't show up in the logs; show content for ease of debugging
 type user-config.jam
 
+if "%is_freethreading%" == "true" (
+    set "CXXFLAGS=%CXXFLAGS% -DPy_GIL_DISABLED"
+)
+
 :: clean up directory from bld.bat and reuse b2 built there
 rmdir /s /q temp_prefix
 
