@@ -9,7 +9,11 @@ del py_include.txt
 
 :: Write python configuration, see https://github.com/boostorg/build/issues/194
 @echo using python > user-config.jam
-@echo : %PY_VER% >> user-config.jam
+if "%is_freethreading%" == "true" (
+    @echo : %PY_VER%t >> user-config.jam
+) else (
+    @echo : %PY_VER% >> user-config.jam
+)
 @echo : %PYTHON:\=\\% >> user-config.jam
 @echo : %PY_INC:\=\\% >> user-config.jam
 @echo : %PREFIX:\=\\%\\libs >> user-config.jam
@@ -18,10 +22,6 @@ xcopy /Y user-config.jam %USERPROFILE%
 
 :: the above echos don't show up in the logs; show content for ease of debugging
 type user-config.jam
-
-if "%is_freethreading%" == "true" (
-    set "CXXFLAGS=%CXXFLAGS% -DPy_GIL_DISABLED"
-)
 
 :: clean up directory from bld.bat and reuse b2 built there
 rmdir /s /q temp_prefix

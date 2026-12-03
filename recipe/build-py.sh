@@ -3,7 +3,11 @@ set -ex
 
 # work-around for https://github.com/bfgroup/b2/issues/405
 echo "using python" > user-config.jam
-echo ": $PY_VER" >> user-config.jam
+if [[ "${is_freethreading}" == "true" ]]; then
+    echo ": ${PY_VER}t" >> user-config.jam
+else
+    echo ": ${PY_VER}" >> user-config.jam
+fi
 echo ": $PYTHON" >> user-config.jam
 echo ": $PREFIX/include/python$PY_VER" >> user-config.jam
 echo ": $PREFIX/lib" >> user-config.jam
@@ -29,10 +33,6 @@ LIBRARY_PATH="${PREFIX}/lib"
 CXXFLAGS="${CXXFLAGS} -fPIC"
 # Ensure we always find the correct Python headers (needed for PyPy builds)
 CXXFLAGS="${CXXFLAGS} -isystem $(python -c 'import sysconfig; print(sysconfig.get_config_var("INCLUDEPY"))')"
-
-if [[ "${is_freethreading}" == "true" ]]; then
-    CXXFLAGS="${CXXFLAGS} -DPy_GIL_DISABLED"
-fi
 
 if [[ "${target_platform}" == osx* ]]; then
     TOOLSET=clang
