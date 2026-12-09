@@ -24,6 +24,8 @@ source:
 
 build:
   number: 6
+  # debug
+  skip: true  # [not win]
 
 requirements:
   build:
