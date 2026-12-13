@@ -57,9 +57,9 @@ if [[ "${CONDA_BUILD_CROSS_COMPILATION:-0}" == "1" ]]; then
     BOOTSTRAP_CXXFLAGS="$(echo ${BOOTSTRAP_CXXFLAGS} | sed -E 's/(^| )-mabi=[^ ]*//g')"
     BOOTSTRAP_CFLAGS="$(echo ${BOOTSTRAP_CFLAGS} | sed -E 's/(^| )-mabi=[^ ]*//g')"
 fi
-export WITH_CXX="${CXX_FOR_BUILD:-${CXX}}"
-export WITH_CXXFLAGS="${BOOTSTRAP_CXXFLAGS}"
 ./bootstrap.sh \
+    --cxx="${CXX_FOR_BUILD:-${CXX}}" \
+    --cxxflags="${BOOTSTRAP_CXXFLAGS}" \
     --prefix="${PREFIX}" \
     --with-toolset=${TOOLSET} \
     --with-icu="${PREFIX}" \
