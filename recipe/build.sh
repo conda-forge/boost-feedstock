@@ -36,7 +36,7 @@ cat <<EOF > ${SRC_DIR}/tools/build/src/site-config.jam
 using ${TOOLSET} : : ${CXX} ;
 EOF
 
-LINKFLAGS="${LINKFLAGS} -L${LIBRARY_PATH}"
+LINKFLAGS="${LDFLAGS} -L${LIBRARY_PATH}"
 
 # Note: -D_LIBCPP_DISABLE_AVAILABILITY is added further down, after
 # bootstrapping the b2 engine. That define makes libc++ assume all
