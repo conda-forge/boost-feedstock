@@ -38,7 +38,7 @@ cat <<EOF > ${SRC_DIR}/tools/build/src/site-config.jam
 using ${TOOLSET} : : ${CXX} ;
 EOF
 
-LINKFLAGS="-L${LIBRARY_PATH}"
+LINKFLAGS="${LDFLAGS} -L${LIBRARY_PATH}"
 
 ADDRESS_MODEL="${ARCH}"
 ARCHITECTURE=x86
