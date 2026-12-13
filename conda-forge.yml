@@ -1,5 +1,6 @@
 bot:
   abi_migration_branches:
+  - v1.92.x
   - v1.90.x
   - v1.88.x
 build_platform:
