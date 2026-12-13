@@ -18,9 +18,6 @@ package:
 source:
   url: https://archives.boost.io/release/{{ version }}/source/boost_{{ version|replace(".", "_") }}.tar.bz2
   sha256: f398a9271c363c7a6bb51f57734db9226dd8a89be2bad6792ba906c9e5b0febb
-  patches:
-    # ensure our compiler flags get used during bootstrapping
-    - patches/0001-Add-default-value-for-cxx-and-cxxflags-options-for-t.patch
 
 build:
   number: 0
