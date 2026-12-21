@@ -175,6 +175,8 @@ outputs:
         - test_lib.bat
       requires:
         - {{ compiler('cxx') }}    # [build_platform == target_platform]
+        - cmake
+        - make
       commands:
         # presence of general CMake metadata
         - test -d $PREFIX/lib/cmake/Boost-{{ version }}                 # [unix]
