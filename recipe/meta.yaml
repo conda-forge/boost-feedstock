@@ -165,6 +165,8 @@ outputs:
       run:
         - {{ pin_subpackage("libboost", exact=True) }}
         - {{ pin_subpackage("libboost-headers", exact=True) }}
+        - zlib
+        - liblzma-devel
       run_constrained:
         # avoid co-installation with old naming of package
         - boost-cpp <0.0a0
