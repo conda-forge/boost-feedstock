@@ -20,7 +20,7 @@ source:
   sha256: f398a9271c363c7a6bb51f57734db9226dd8a89be2bad6792ba906c9e5b0febb
 
 build:
-  number: 0
+  number: 1
 
 requirements:
   build:
@@ -165,6 +165,8 @@ outputs:
       run:
         - {{ pin_subpackage("libboost", exact=True) }}
         - {{ pin_subpackage("libboost-headers", exact=True) }}
+        - zlib
+        - liblzma-devel
       run_constrained:
         # avoid co-installation with old naming of package
         - boost-cpp <0.0a0
@@ -175,6 +177,8 @@ outputs:
         - test_lib.bat
       requires:
         - {{ compiler('cxx') }}    # [build_platform == target_platform]
+        - cmake
+        - make
       commands:
         # presence of general CMake metadata
         - test -d $PREFIX/lib/cmake/Boost-{{ version }}                 # [unix]
